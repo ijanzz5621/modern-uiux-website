@@ -1,0 +1,66 @@
+1. Create new project
+
+    npx create-vite@latest
+
+    project name: type . to install in current folder
+
+2. Package installations
+
+    npm install tailwindcss @tailwindcss/vite
+    npm install lucide-react //icon
+    npm install react-syntax-highlighter
+
+3. vite.config.js
+
+    import { defineConfig } from "vite";
+    import react from "@vitejs/plugin-react";
+    import tailwindcss from "@tailwindcss/vite"; // Add this
+
+    // https://vite.dev/config/
+    export default defineConfig({
+    plugins: [
+        react({
+        babel: {
+            plugins: [["babel-plugin-react-compiler"]],
+        },
+        }),
+        tailwindcss(), // Add this
+    ],
+    });
+
+4. Delete src/App.css
+
+5. Delete all content in index.css
+
+6. index.css:
+
+    add @import "tailwindcss";
+
+7. To run the project:
+
+    npm run dev
+
+SSH to NAS:
+==========
+
+    ssh sharizan@192.168.0.3 -p 25
+
+Create new git:
+===============
+
+    cd /volume1/git-server
+    mkdir <project-name>.git
+    cd <project-name>.git
+    git init --bare
+    
+
+How to push to NAS:
+======================
+
+    git init
+    git add .
+    git commit -m "Initial commit"
+    git remote add origin ssh://sharizan@192.168.0.3:25/volume1/git-server/web-dev/modern-ui-ux.git
+    git branch
+    git push -u origin main
+
